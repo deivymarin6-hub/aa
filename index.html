@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poesía 3D Interactiva</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #3d0070, #000);
+      overflow: hidden;
+      font-family: 'Georgia', serif;
+      color: #fff;
+    }
+
+    .scene {
+      width: 100%;
+      height: 100%;
+      perspective: 2500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .carousel {
+      width: 320px;
+      height: 240px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1s;
+    }
+
+    .carousel__cell {
+      position: absolute;
+      width: 260px;
+      height: 200px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow: hidden;
+    }
+
+    .flower {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+    }
+
+    .controls {
+      position: absolute;
+      bottom: 20px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .controls button {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .controls button:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    canvas#lotusCanvas,
+    canvas#starsCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      .carousel__cell {
+        width: 200px;
+        height: 160px;
+        font-size: 13px;
+      }
+
+      .carousel {
+        width: 220px;
+        height: 170px;
+      }
+
+      .flower {
+        width: 25px;
+        height: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="starsCanvas"></canvas>
+  <canvas id="lotusCanvas"></canvas>
+  <div class="scene">
+    <div class="carousel" id="carousel">
+      <!-- 20 poemas con flores hechas con figuras -->
+      <div class="carousel__cell">“Tu mirada es la melodía que calma mi alma y en ella encuentro la paz que el mundo me
+        niega.”<div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“En tu abrazo encontré mi refugio eterno, donde los miedos se deshacen y solo queda
+        amor.”<div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Eres el poema que no me canso de leer, cada verso tuyo es una caricia en mi piel.”
+        <div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Tu voz acaricia mis silencios más profundos, llenando de música mis rincones
+        olvidados.”<div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Amarte es descubrir universos en tu piel, constelaciones que brillan solo para mí.”
+        <div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Tus besos son faroles que iluminan mi noche, destellos de ternura que jamás se
+        apagan.”<div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Eres mi razón, mi calma y mi tormenta; el equilibrio perfecto de la vida misma.”<div
+          class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Mi corazón danza al compás de tu risa, un ritmo eterno que nunca quiero olvidar.”<div
+          class="flower"></div>
+      </div>
+      <div class="carousel__cell">“En tus ojos encontré un cielo nuevo, un horizonte que me invita a volar sin miedo.”
+        <div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Tu amor es la tinta con la que escribo mi vida, versos que florecen cada día
+        contigo.”<div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Eres el suspiro que nunca se apaga en mí, la brisa suave que alimenta mi esperanza.”
+        <div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Tu piel guarda la ternura del universo, un refugio donde el tiempo se detiene.”<div
+          class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Eres la razón por la que florecen mis días, el sol que guía cada paso que doy.”<div
+          class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Tu amor me envuelve como la brisa del amanecer, renovando mi alma cada día.”<div
+          class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Contigo, cada instante se vuelve eterno, un milagro que guardo con gratitud
+        infinita.”<div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Eres el sueño que no quiero despertar, la ilusión que transforma mis noches en
+        poesía.”<div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Cada palabra tuya es un pétalo que adorna mi alma y perfuma mi existencia.”<div
+          class="flower"></div>
+      </div>
+      <div class="carousel__cell">“En tu sonrisa encuentro la fuerza para seguir, el faro que ilumina mis caminos
+        oscuros.”<div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Amar contigo es viajar a un universo paralelo, donde solo existe la dicha de tenerte
+        cerca.”<div class="flower"></div>
+      </div>
+      <div class="carousel__cell">“Tus ojos son océanos donde me pierdo, mares infinitos que me enseñan a nadar en
+        amor.”<div class="flower"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="prev">Anterior</button>
+      <button id="next">Siguiente</button>
+    </div>
+  </div>
+
+  <script>
+    const carousel = document.getElementById("carousel");
+    const cells = carousel.querySelectorAll(".carousel__cell");
+    const cellCount = cells.length;
+    let selectedIndex = 0;
+    const radius = 1700;
+
+    function rotateCarousel() {
+      const angle = selectedIndex / cellCount * -360;
+      carousel.style.transform = `translateZ(-${radius}px) rotateY(${angle}deg)`;
+    }
+
+    document.getElementById("prev").addEventListener("click", () => {
+      selectedIndex--;
+      rotateCarousel();
+    });
+    document.getElementById("next").addEventListener("click", () => {
+      selectedIndex++;
+      rotateCarousel();
+    });
+
+    function positionCells() {
+      for (let i = 0; i < cellCount; i++) {
+        const cell = cells[i];
+        const cellAngle = 360 / cellCount * i;
+        cell.style.transform = `rotateY(${cellAngle}deg) translateZ(${radius}px)`;
+      }
+    }
+    positionCells();
+
+    // Flores de loto hechas con figuras
+    const lotusCanvas = document.getElementById("lotusCanvas");
+    const ctxLotus = lotusCanvas.getContext("2d");
+    lotusCanvas.width = window.innerWidth;
+    lotusCanvas.height = window.innerHeight;
+
+    class Lotus {
+      constructor() {
+        this.x = Math.random() * lotusCanvas.width;
+        this.y = Math.random() * lotusCanvas.height;
+        this.size = Math.random() * 20 + 10;
+        this.opacity = Math.random() * 0.3 + 0.2;
+        this.speed = Math.random() * 0.8 + 0.2;
+      }
+      draw() {
+        ctxLotus.save();
+        ctxLotus.globalAlpha = this.opacity;
+        ctxLotus.fillStyle = "#fff";
+        for (let i = 0; i < 6; i++) {
+          const angle = i * (Math.PI / 3);
+          const px = this.x + Math.cos(angle) * this.size;
+          const py = this.y + Math.sin(angle) * this.size;
+          ctxLotus.beginPath();
+          ctxLotus.moveTo(this.x, this.y);
+          ctxLotus.lineTo(px, py);
+          ctxLotus.lineTo(this.x, this.y - this.size / 2);
+          ctxLotus.closePath();
+          ctxLotus.fill();
+        }
+        ctxLotus.restore();
+      }
+      update() {
+        this.y -= this.speed;
+        if (this.y + this.size < 0) {
+          this.y = lotusCanvas.height + this.size;
+          this.x = Math.random() * lotusCanvas.width;
+        }
+        this.draw();
+      }
+    }
+
+    const lotuses = [];
+    for (let i = 0; i < 50; i++) lotuses.push(new Lotus());
+    function animateLotus() {
+      ctxLotus.clearRect(0, 0, lotusCanvas.width, lotusCanvas.height);
+      lotuses.forEach(lotus => lotus.update());
+      requestAnimationFrame(animateLotus);
+    }
+    animateLotus();
+
+    // Estrellas
+    const starsCanvas = document.getElementById("starsCanvas");
+    const ctxStars = starsCanvas.getContext("2d");
+    starsCanvas.width = window.innerWidth;
+    starsCanvas.height = window.innerHeight;
+
+    class Star {
+      constructor() {
+        this.x = Math.random() * starsCanvas.width;
+        this.y = Math.random() * starsCanvas.height;
+        this.radius = Math.random() * 1.5;
+        this.opacity = Math.random() * 0.5 + 0.5;
+        this.twinkle = Math.random() * 0.05;
+      }
+      draw() {
+        ctxStars.beginPath();
+        ctxStars.arc(this.x, this.y, this.radius, 0, 2 * Math.PI);
+        ctxStars.fillStyle = `rgba(255,255,255,${this.opacity})`;
+        ctxStars.fill();
+      }
+      update() {
+        this.opacity += this.twinkle;
+        if (this.opacity > 1 || this.opacity < 0.3) this.twinkle = -this.twinkle;
+        this.draw();
+      }
+    }
+
+    const stars = [];
+    for (let i = 0; i < 150; i++) stars.push(new Star());
+    function animateStars() {
+      ctxStars.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+      stars.forEach(star => star.update());
+      requestAnimationFrame(animateStars);
+    }
+    animateStars();
+
+    window.addEventListener("resize", () => {
+      lotusCanvas.width = window.innerWidth;
+      lotusCanvas.height = window.innerHeight;
+      starsCanvas.width = window.innerWidth;
+      starsCanvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+
+</html>
